@@ -1,0 +1,50 @@
+{
+  "name": "hoverai",
+  "displayName": "HoverAI",
+  "description": "AI-powered code explanation on hover",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "HoverAI",
+      "properties": {
+        "hoverai.endpoint": {
+          "type": "string",
+          "default": "http://localhost:3000/explain",
+          "description": "Backend API endpoint URL"
+        },
+        "hoverai.hoverDelay": {
+          "type": "number",
+          "default": 400,
+          "description": "Delay in milliseconds before triggering hover explanation"
+        },
+        "hoverai.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable HoverAI"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {}
+}
+
